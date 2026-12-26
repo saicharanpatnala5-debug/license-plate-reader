@@ -4,13 +4,14 @@ __pycache__/
 .venv/
 venv/
 
-# YOLO model weights (excluded to keep repo lightweight)
+# Model weights and sample videos
 *.pt
+*.mp4
+*.avi
+*.mov
+*.mkv
 
-# Runtime video uploads and generated frame caches
+# Temporary debug outputs
+debug/
 uploads/
 frames/
-web/uploads/
-web/frames/
-desktop/uploads/
-desktop/frames/
