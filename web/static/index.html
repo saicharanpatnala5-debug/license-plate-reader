@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>License Plate Reader</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>License Plate Reader</h1>
+        <p class="subtitle">Upload traffic or dashcam footage to track vehicles and recognize license plates live.</p>
+      </div>
+      <span class="tech-pill">YOLOv8 + EasyOCR</span>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section class="card control-panel" aria-labelledby="upload-heading">
+      <h2 id="upload-heading">1. Upload &amp; Process Video</h2>
+
+      <form id="upload-form" aria-labelledby="upload-heading" novalidate>
+        <div class="dropzone" id="dropzone">
+          <label for="video-input" class="file-label">Select a video file</label>
+          <p id="file-help" class="hint">Supports MP4, AVI, MOV, MKV, and WebM. Processed locally on this server.</p>
+          <input
+            id="video-input"
+            name="video"
+            type="file"
+            accept=".mp4,.avi,.mov,.mkv,.webm,.m4v,video/*"
+            aria-describedby="file-help"
+            required
+          >
+          <p id="selected-file" class="selected-file">No file selected yet.</p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="start-btn" class="btn-primary">Start Processing</button>
+          <button type="button" id="stop-btn" class="btn-secondary" hidden>Stop Processing</button>
+        </div>
+      </form>
+
+      <div class="progress-block">
+        <div class="progress-header">
+          <label for="process-progress">Processing progress</label>
+          <span id="progress-text" class="progress-text">0%</span>
+        </div>
+        <progress id="process-progress" value="0" max="100"></progress>
+        <p id="status-message" class="status-message" role="status" aria-live="polite">
+          Ready. Choose a video file and click Start Processing.
+        </p>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <section class="card video-panel" aria-labelledby="video-heading">
+        <div class="section-header">
+          <h2 id="video-heading">2. Video Viewer &amp; Playback</h2>
+          <div class="actions">
+            <span id="fps-badge" class="badge">0.0 fps (target 60)</span>
+            <span id="frame-counter" class="badge">0 frames</span>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <div id="video-placeholder" class="video-placeholder">
+            <svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="2" y="5" width="15" height="14" rx="2"></rect>
+              <path d="M17 9l5-3v12l-5-3z"></path>
+            </svg>
+            <p>Select a video to preview it, then click Start Processing to see tracked vehicles and license plates.</p>
+          </div>
+          <video
+            id="source-preview"
+            width="960"
+            height="540"
+            controls
+            playsinline
+            hidden
+          ></video>
+          <img
+            id="video-feed"
+            width="960"
+            height="540"
+            alt="Processed video showing tracked vehicles, IDs, and recognized license plates"
+            hidden
+          >
+        </div>
+
+        <div id="player-controls" class="player-controls" hidden>
+          <button type="button" id="play-pause-btn" class="btn-secondary player-btn">
+            Pause
+          </button>
+          <label for="frame-slider" class="visually-hidden">Seek processed video frame</label>
+          <input
+            type="range"
+            id="frame-slider"
+            min="1"
+            max="1"
+            value="1"
+            disabled
+          >
+          <span id="playback-frame-label" class="playback-frame-label">Frame 0 / 0</span>
+        </div>
+      </section>
+
+      <section class="card results-panel" aria-labelledby="plates-caption">
+        <div class="section-header">
+          <h2 id="results-heading">3. Recognized Plates</h2>
+          <span id="vehicle-counter" class="badge">0 vehicles</span>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="plates-caption" class="table-wrapper">
+          <table>
+            <caption id="plates-caption" class="visually-hidden">
+              Tracked vehicles and their highest-confidence recognized license plates
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Vehicle</th>
+                <th scope="col">Plate</th>
+                <th scope="col">Confidence</th>
+                <th scope="col">Frame</th>
+              </tr>
+            </thead>
+            <tbody id="detections-body">
+              <tr class="empty-row">
+                <td colspan="5">No vehicles detected yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer container">
+    <p>Local vehicle tracking and OCR pipeline running on FastAPI, Ultralytics YOLOv8, OpenCV, and EasyOCR.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
