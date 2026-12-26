@@ -1,0 +1,16 @@
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# YOLO model weights (excluded to keep repo lightweight)
+*.pt
+
+# Runtime video uploads and generated frame caches
+uploads/
+frames/
+web/uploads/
+web/frames/
+desktop/uploads/
+desktop/frames/
