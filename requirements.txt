@@ -1,4 +1,5 @@
 streamlit
 ultralytics
 opencv-python
+fast-plate-ocr[onnx]
 easyocr

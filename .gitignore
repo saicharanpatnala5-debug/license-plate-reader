@@ -6,6 +6,7 @@ venv/
 
 # Model weights and sample videos
 *.pt
+*.onnx
 *.mp4
 *.avi
 *.mov
@@ -13,5 +14,7 @@ venv/
 
 # Temporary debug outputs
 debug/
+debug*/
+scratch/
 uploads/
 frames/
